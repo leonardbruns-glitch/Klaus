@@ -1,6 +1,6 @@
-# Klaus Calibration Monitor Report — 2026-12-05
+# Klaus Calibration Monitor Report — 2026-12-06
 
-**STALLED: data-mirror last push 2026-08-16T11:26:01Z — 111 days / 2652h stale. systemd: failed.**
+**STALLED: data-mirror last push 2026-08-16T11:26:01Z — 112 days / 2676h stale. systemd: failed.**
 
 ---
 
@@ -8,17 +8,17 @@
 
 | Check | Required | Actual | Result |
 |---|---|---|---|
-| SNAPSHOT.md age | < 6h | 111 days (2026-08-16T11:26:01Z) | **ABORT** |
+| SNAPSHOT.md age | < 6h | 112 days (last: 2026-08-16T11:26:01Z) | **ABORT** |
 | systemd status | `active` | `failed` | **ABORT** |
 
 Pipeline sections 1–5 not executed. No new calibration data or shadow files available.
-All shadow/<date>/stwa_pricer_eval_s50.jsonl and band_struct_lite.jsonl missing for last 6 days (2026-11-30 through 2026-12-05) — consistent with system stopped 2026-07-24/26.
+All shadow/<date>/stwa_pricer_eval_s50.jsonl and band_struct_lite.jsonl missing for last 6 days (2026-11-30 through 2026-12-06) — consistent with system stopped 2026-07-24/26.
 
 ---
 
-## Carried Alert Status (from prior committed state 2026-12-04)
+## Carried Alert Status (from prior committed state 2026-12-05)
 
-### S4 ACTIVE — DISPERSION EDGE DECAYING (pre-registered alert, 132 days unresolved)
+### S4 ACTIVE — DISPERSION EDGE DECAYING (pre-registered alert, 133 days unresolved)
 
 - Last confirmed `disp_ratio7 = 0.781` on 2026-07-26 — **below 1.10 threshold**.
 - Threshold: ratio < 1.10 → alert fires. 0.781 is well below.
@@ -42,22 +42,22 @@ SKIPPED — no band_struct_lite.jsonl data. Last known value: **disp_ratio7 = 0.
 SKIPPED — no live pricer calibration rows to compare against config/stwa_isotonic_candidate.json.
 
 ### Section 5 — State
-Written. See state JSON below.
+Written. See state JSON.
 
 ---
 
-## State Diff vs Prior (2026-12-04)
+## State Diff vs Prior (2026-12-05)
 
-No change. All metrics null, stall streak extends to day 133.
+No change. All metrics null, stall streak extends to day 134.
 
-| Metric | 2026-12-04 | 2026-12-05 | Transition |
+| Metric | 2026-12-05 | 2026-12-06 | Transition |
 |---|---|---|---|
 | brier7 | null | null | — |
 | ece7 | null | null | — |
 | rho7 | null | null | — |
 | disp_ratio7 | null (last: 0.781 on 2026-07-26) | null | — |
 | S4 alert | ACTIVE | ACTIVE | no change |
-| Stall streak | day 132+ | day 133+ | +1 day |
+| Stall streak | day 133+ | day 134+ | +1 day |
 
 ---
 
@@ -65,7 +65,7 @@ No change. All metrics null, stall streak extends to day 133.
 
 ### S4 — DISPERSION EDGE DECAYING (pre-registered, carried)
 - disp_ratio7 last confirmed 0.781 < threshold 1.10
-- 132 days since last confirmed value (2026-07-26 → 2026-12-05)
+- 133 days since last confirmed value (2026-07-26 → 2026-12-06)
 - Cannot clear: no new resolved data
 - **The edge variable this bot was built on was confirmed compressing. This is not smoothed over.**
 
