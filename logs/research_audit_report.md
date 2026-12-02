@@ -1,6 +1,6 @@
-# Research Audit Report — 2026-12-01T10:07Z
+# Research Audit Report — 2026-12-02T10:07Z
 
-**STALL ABORT — data-mirror last snapshot 2026-08-16T11:26:01Z (108 days stale, >6h abort threshold); VPS systemd status=failed (day 108+). All 4 specialist reports also aborted/stalled. No live data available. Zero analysis generated. Resume when VPS is restored and data-mirror resumes live snapshots.**
+**STALL ABORT — data-mirror last snapshot 2026-08-16T11:26:01Z (108 days stale, >6h abort threshold); VPS systemd status=failed (day 109). All 4 specialist reports also aborted/stalled. No live data available. Zero analysis generated. Resume when VPS is restored and data-mirror resumes live snapshots.**
 
 ---
 
@@ -13,34 +13,33 @@
 
 ## Specialist Report Status
 
-| Report | Status |
-|---|---|
-| `exec_audit_report.md` | ABORT (2026-12-01) — systemd failed, snapshot stale |
-| `calib_monitor_report.md` | ABORT (2026-12-01) — systemd failed/unknown |
-| `gatekeeper_report.md` | STALL (2026-11-30) — no gate transitions possible |
-| `pnl_ledger_report.md` | STALL (2026-08-22) — service failed 29+ days at that point |
+| Report | File Date | Status |
+|---|---|---|
+| `exec_audit_report.md` | 2026-12-02 | ABORT — systemd failed, snapshot stale |
+| `calib_monitor_report.md` | 2026-12-02 | ABORT — both triggers active, 2592h stale |
+| `gatekeeper_report.md` | 2026-12-02 | STALL — no gate transitions possible |
+| `pnl_ledger_report.md` | 2026-12-01 | STALL ABORT — service failed 130+ days |
 
-## Last Known System State (2026-08-16 snapshot)
+## State (from last valid data, 2026-07-26)
 
-- Bankroll: **$88.750373** (CLOB-exact = $21.50 + $67.25 owner-manual)
-- Klaus HEAD: `ddbcecdd1`
-- Trades logged: 8,228 rows
-- Service: **failed / unknown** since ≥2026-07-24 (owner shutdown documented)
+Last known state from commit history on data-mirror:
+- **Equity**: $88.750373 (CLOB-exact = $21.50 CLOB + $67.25 owner-manual)
+- **Service**: Owner shutdown 2026-07-24; daily+liveness timers disabled; loop WEEKLY-ONLY
+- **Active gates**: 0 READY, 0 REJECTED, 1 collecting (G8 ~n=88–127, kill-locked)
+- **Certainty-taker class**: KILLED 2026-07-26 (post-cut WR 0.9528 < BE 0.9651)
+- **disp_ratio**: 0.781 (S3 — edge condition, day 23)
+- **brier7**: 0.055
 
-## Context from Last Activity (2026-07-26 commits)
+## No Analysis Produced
 
-The last substantive loop commit noted:
-- Owner documented shutdown 2026-07-24; daily + liveness timers disabled → loop WEEKLY-ONLY
-- 0 fires this week, no live path remains
-- G8 certainty-taker class KILLED (post-cut CROSSING n=127 WR 0.9528 < BE 0.9651; pooled n=469 also below BE)
-- Graveyard entries #15 (inverse divergence-fade) and #16 added
+Analysis requires live data. The data-mirror has not updated since 2026-08-16. All sections 1–7 of the standard audit template are suspended.
 
-## Action Required (human)
+No proposed actions are actionable until the VPS is restored and the service resumes.
 
-The bot has been offline for 108+ days. No automated action is possible or appropriate from this routine. The only valid next step is **owner VPS restart** per the existing charter:
+## PROPOSED ACTIONS (human review)
 
-1. SSH into the VPS and start the klaus systemd service
-2. Confirm data-mirror resumes live 15-min snapshots (SNAPSHOT.md timestamp refreshes)
-3. All routines will automatically resume normal operation on the next scheduled firing after data-mirror is live
-
-**No parameters, gates, or strategy code should be changed during the STALL period — there is no live data to validate any changes against.**
+None. VPS requires owner manual intervention:
+1. SSH to VPS and check service status: `systemctl status klaus`
+2. Restart if recoverable: `systemctl start klaus`
+3. If service cannot restart, investigate root cause before re-enabling timers
+4. Once service active, data-mirror will resume and audit reports will regenerate with live data
