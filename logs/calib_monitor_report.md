@@ -1,44 +1,56 @@
-# Calib Monitor Report — 2026-12-02
+# Klaus Calibration Monitor Report — 2026-12-03
 
-**STALL — ABORT (both triggers active)**
-
-> STALLED: data-mirror last push 2026-08-16T11:26:01Z — 2592h stale (108 days), threshold 6h.
-> STALLED: klaus systemd status = `failed/unknown`, required `active`.
-
-## Abort Conditions
-
-| Check | Value | Threshold | Status |
-|---|---|---|---|
-| Snapshot age | 2592h (108 days) | 6h | **FAIL** |
-| systemd status | failed/unknown | active | **FAIL** |
-
-No new data has arrived since 2026-08-16. The VPS service has been dead since at least 2026-07-23 (day 1 of systemd-failed chain). No calibration analysis is possible.
-
-## Continuity from Prior Reports
-
-Last committed calib state (2026-08-24): all metrics null (stall carried).
-Last confirmed metrics (2026-07-26): brier7=0.055, disp_ratio=0.781.
-
-**The dispersion ratio (0.781) was already below the 1.10 alert threshold at last measurement.** That alert has been active and unresolved for 129+ days. The edge variable is not compressing — it was already compressed at last reading and the system has not been live to generate new data.
-
-## Sections 1–5: Skipped (no new data)
-
-No pricer_eval_s50, band_struct_lite, or shadow files for any date in the past 108 days. All five pipeline sections require resolved market data that does not exist.
-
-## ALERTS (pre-registered)
-
-| # | Alert | Status |
-|---|---|---|
-| S1 | 7d Brier > 0.15 | Cannot evaluate — no settled data |
-| S2 | ECE > 0.05 | Cannot evaluate — no settled data |
-| S3 | rank-rho < +0.15 | Cannot evaluate — no settled data |
-| S4 | Dispersion ratio 7d median < 1.10 | **ACTIVE** (last confirmed: 0.781, day 23+ of S4) |
-
-**S4 remains the operative finding.** The system has been offline for 108 days since S4 first fired. Edge compression cannot be evaluated with new data until the VPS is restored and data-mirror resumes pushing.
-
-## Recommendation
-
-No recommendation on calibration parameters is possible without data. The only actionable item is VPS restoration. Once data-mirror resumes, the first priority is confirming whether disp_ratio has recovered past 1.10 before resuming live trading.
+**STALLED: data-mirror last push 2026-08-16T11:26:01Z — 109 days stale. systemd: failed/unknown.**
 
 ---
-*Report-only. No code or config edits made.*
+
+## Abort Conditions Met (both)
+
+| Check | Required | Actual | Result |
+|---|---|---|---|
+| SNAPSHOT.md age | < 6h | 109 days (2026-08-16T11:26:01Z) | **ABORT** |
+| systemd status | `active` | `failed / unknown` | **ABORT** |
+
+Pipeline sections 1–5 not executed. No new calibration data available.
+
+---
+
+## Carried Alert Status (from prior committed state 2026-12-02)
+
+### S4 ACTIVE — DISPERSION EDGE DECAYING (pre-registered alert, 129+ days unresolved)
+
+Last confirmed `disp_ratio7 = 0.781` on 2026-07-26 — **below the 1.10 alert threshold**.
+
+The dispersion premium the band harvests is compressing. This alert has been unresolved since 2026-07-26 because the system went down on 2026-07-24 and has not recovered. The edge condition that justified band quoting (true sigma ~1.3°C < implied) cannot be re-validated without live data.
+
+**This is not a hypothetical. The last measured ratio was 0.781, 29% below the minimum threshold. If the bot were alive and trading, it would be harvesting a compressed or absent dispersion premium.**
+
+### Stall Streak
+
+Day **101+** without live calib data. Prior stall reports: 2026-07-25, 2026-07-26, 2026-08-24, 2026-12-02 (and all days between).
+
+---
+
+## Pipeline Sections — All Blocked
+
+1. **Settled Lane**: No pricer_eval_s50 rows fetched (data-mirror stale). Last computed brier7=0.055, ece7≈0 on 2026-07-25.
+2. **Proxy Lane**: No today data. Blocked.
+3. **Dispersion Gauge**: Cannot compute. Last confirmed ratio = **0.781** (S4 alert ACTIVE).
+4. **Isotonic Staleness**: Cannot compare. Config unchanged in repo.
+5. **State**: Stall increment written (see below).
+
+---
+
+## ALERTS (pre-registered, active)
+
+- **[S2 STALL]** SNAPSHOT timestamp 109 days old — data feed dead.
+- **[S3 STALL]** `systemd: failed/unknown` — VPS bot has been down since 2026-07-24T10:09 UTC.
+- **[S4 DISPERSION ALERT]** `disp_ratio7 = 0.781` (last confirmed 2026-07-26) < threshold 1.10. Edge is decaying. **129+ days unresolved.**
+
+---
+
+## Recommendations (report-only)
+
+1. VPS needs manual recovery — `systemctl start klaus` or reboot. Bot has been dead since 2026-07-24.
+2. Once system is live, disp_ratio7 must be recomputed over at minimum 7 resolved market-days before band quoting should be re-enabled (BAND_LIVE is currently False — do not change until ratio > 1.10 is re-confirmed).
+3. The guarded live-refit cron on the VPS cannot have run since the system went down. Isotonic candidate/deployed comparison is stale by default.
