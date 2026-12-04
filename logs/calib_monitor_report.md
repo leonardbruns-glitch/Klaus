@@ -1,6 +1,6 @@
-# Klaus Calibration Monitor Report — 2026-12-03
+# Klaus Calibration Monitor Report — 2026-12-04
 
-**STALLED: data-mirror last push 2026-08-16T11:26:01Z — 109 days stale. systemd: failed/unknown.**
+**STALLED: data-mirror last push 2026-08-16T11:26:01Z — 110 days / 2628h stale. systemd: failed.**
 
 ---
 
@@ -8,49 +8,44 @@
 
 | Check | Required | Actual | Result |
 |---|---|---|---|
-| SNAPSHOT.md age | < 6h | 109 days (2026-08-16T11:26:01Z) | **ABORT** |
-| systemd status | `active` | `failed / unknown` | **ABORT** |
+| SNAPSHOT.md age | < 6h | 110 days (2026-08-16T11:26:01Z) | **ABORT** |
+| systemd status | `active` | `failed` | **ABORT** |
 
-Pipeline sections 1–5 not executed. No new calibration data available.
-
----
-
-## Carried Alert Status (from prior committed state 2026-12-02)
-
-### S4 ACTIVE — DISPERSION EDGE DECAYING (pre-registered alert, 129+ days unresolved)
-
-Last confirmed `disp_ratio7 = 0.781` on 2026-07-26 — **below the 1.10 alert threshold**.
-
-The dispersion premium the band harvests is compressing. This alert has been unresolved since 2026-07-26 because the system went down on 2026-07-24 and has not recovered. The edge condition that justified band quoting (true sigma ~1.3°C < implied) cannot be re-validated without live data.
-
-**This is not a hypothetical. The last measured ratio was 0.781, 29% below the minimum threshold. If the bot were alive and trading, it would be harvesting a compressed or absent dispersion premium.**
-
-### Stall Streak
-
-Day **101+** without live calib data. Prior stall reports: 2026-07-25, 2026-07-26, 2026-08-24, 2026-12-02 (and all days between).
+Pipeline sections 1–5 not executed. No new calibration data or shadow files available (all shadow/<date>/stwa_pricer_eval_s50.jsonl and band_struct_lite.jsonl missing for last 6 days, consistent with system stopped 2026-07-26).
 
 ---
 
-## Pipeline Sections — All Blocked
+## Carried Alert Status (from prior committed state 2026-12-03)
 
-1. **Settled Lane**: No pricer_eval_s50 rows fetched (data-mirror stale). Last computed brier7=0.055, ece7≈0 on 2026-07-25.
-2. **Proxy Lane**: No today data. Blocked.
-3. **Dispersion Gauge**: Cannot compute. Last confirmed ratio = **0.781** (S4 alert ACTIVE).
-4. **Isotonic Staleness**: Cannot compare. Config unchanged in repo.
-5. **State**: Stall increment written (see below).
+### S4 ACTIVE — DISPERSION EDGE DECAYING (pre-registered alert, 131 days unresolved)
 
----
-
-## ALERTS (pre-registered, active)
-
-- **[S2 STALL]** SNAPSHOT timestamp 109 days old — data feed dead.
-- **[S3 STALL]** `systemd: failed/unknown` — VPS bot has been down since 2026-07-24T10:09 UTC.
-- **[S4 DISPERSION ALERT]** `disp_ratio7 = 0.781` (last confirmed 2026-07-26) < threshold 1.10. Edge is decaying. **129+ days unresolved.**
+- Last confirmed `disp_ratio7 = 0.781` on 2026-07-26 — **below 1.10 threshold**.
+- Alert is pre-registered. The dispersion premium the band harvests was confirmed compressing as of last live data. This is a live alert that cannot be cleared without new resolved data.
+- No new data to update or clear this alert today.
 
 ---
 
-## Recommendations (report-only)
+## State Diff vs Prior (2026-12-03)
 
-1. VPS needs manual recovery — `systemctl start klaus` or reboot. Bot has been dead since 2026-07-24.
-2. Once system is live, disp_ratio7 must be recomputed over at minimum 7 resolved market-days before band quoting should be re-enabled (BAND_LIVE is currently False — do not change until ratio > 1.10 is re-confirmed).
-3. The guarded live-refit cron on the VPS cannot have run since the system went down. Isotonic candidate/deployed comparison is stale by default.
+No change. All fields null, stall streak extends to day 132 (from last confirmed calib data 2026-07-26 through 2026-12-04).
+
+| Metric | 2026-12-03 | 2026-12-04 | Transition |
+|---|---|---|---|
+| brier7 | null | null | — |
+| ece7 | null | null | — |
+| rho7 | null | null | — |
+| disp_ratio7 | null (last: 0.781 on 2026-07-26) | null | — |
+| S4 alert | ACTIVE | ACTIVE | no change |
+| Stall streak | day 131+ | day 132+ | +1 day |
+
+---
+
+## Recommendations (report-only, no code edits)
+
+1. The dispersion edge alert (S4) has been unresolved for 131+ days. The band harvesting strategy cannot be declared viable until disp_ratio returns above 1.10 on fresh resolved data.
+2. VPS must be restarted and systemd service re-enabled before any pipeline can run.
+3. Once live, shadow data will start accumulating; allow 7+ days of resolved market-days before the settled lane (Brier/ECE) has decision-grade n (≥100 post-sampling).
+
+---
+
+*Report generated 2026-12-04. REPORT-ONLY: no config or strategy code modified.*
