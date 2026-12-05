@@ -1,3 +1,5 @@
-# Exec Audit Report — 2026-12-04T00:00:00Z
+# Klaus Exec Audit — 2026-12-05 (ABORT)
 
-**ABORT: data-mirror SNAPSHOT 2026-08-16T11:26:01Z is ~110 days stale (threshold 6h); system_status.txt shows `failed/unknown` (not `active`). No analysis performed on stale data.**
+**ABORT: data stale + system down** — SNAPSHOT.md timestamp 2026-08-16T11:26:01Z (>3.5 months old, >>6h limit); system_status.txt shows `klaus systemd: failed` (not active). No live fills or queue data to audit. All sections skipped.
+
+No analysis produced on stale data.
