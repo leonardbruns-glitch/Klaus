@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-07",
   "status": "STALL_ABORT",
-  "abort_reason": "data-mirror stale 107d (last: 2026-08-16T11:26:01Z); service=failed (down since 2026-07-24, intentional shutdown per EVOLVE commit)",
+  "abort_reason": "data-mirror stale 113d (last: 2026-08-16T11:26:01Z); service=failed (down since 2026-07-24, intentional shutdown per EVOLVE commit ddbcecdd1)",
   "capital": null,
   "equity_est": null,
   "fills_usd": null,
@@ -11,7 +11,7 @@
   "unexplained": null,
   "last_known_capital": 88.750373,
   "last_known_as_of": "2026-08-16T11:26:01Z",
-  "consecutive_stall_runs": 5,
+  "consecutive_stall_runs": 6,
   "service_down_since": "2026-07-24T00:00:00Z",
-  "note": "consecutive_stall_runs incremented from 4 (2026-08-22); unknown number of runs between 2026-08-22 and 2026-12-01 not captured in state chain"
+  "note": "consecutive_stall_runs incremented from 5 (2026-12-01 prior_state); service has been down since 2026-07-24 intentional shutdown"
 }
