@@ -1,13 +1,14 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "brier7": null,
   "ece7": null,
   "rho7": null,
   "disp_ratio7": null,
   "alerts": [
-    "STALLED: data-mirror last push 2026-08-16T11:26:01Z — 2700h stale (113 days), threshold 6h.",
-    "STALLED: klaus systemd 'failed', required 'active'.",
-    "S4 ACTIVE (carried): disp_ratio last confirmed 0.781 on 2026-07-26 — below 1.10 threshold, 134+ days unresolved.",
-    "Stall streak: day 135 since last calib data (prior stall reports: 2026-07-25, 2026-07-26, 2026-08-24, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06)."
+    "STALL: SNAPSHOT 113 days old (2026-08-16T11:26:01Z), threshold 6h.",
+    "STALL: systemd failed/unknown, required active.",
+    "S4 ACTIVE (carried): disp_ratio last confirmed 0.781 on 2026-07-26 — below 1.10 threshold, 135+ days unresolved. Edge decaying.",
+    "ISOTONIC NOTE: candidate refit 2026-07-23 incorporates 3392 live obs; max diff 0.168 at p_raw=1.0, +0.055 at p_raw=0.95 — material upward shift at high tail; pending promotion blocked by system-down.",
+    "Stall streak: day 136 since 2026-07-24 shutdown."
   ]
 }
