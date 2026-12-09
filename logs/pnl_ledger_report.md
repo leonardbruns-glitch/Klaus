@@ -1,50 +1,28 @@
-# Klaus PnL Ledger — 2026-12-08 (23:37 UTC)
+# PnL Ledger — 2026-12-09 UTC
 
-## STALL ABORT — Run #7
-
-**Abort conditions met (both):**
-- SNAPSHOT.md last updated: 2026-08-16T11:26:01Z — **114 days stale** (threshold: 6h)
-- system_status.txt: `failed / unknown` — missing required `'klaus systemd: active'`
-
-**Service history:** Klaus stopped 2026-07-24 (intentional shutdown per EVOLVE commit `ddbcecdd1`). The EVOLVE weekly 2026-07-26 documented the shutdown, killed all live trading classes (certainty-taker, STWA, BAND), and noted 0 live paths remain. No trading activity since 2026-07-19.
+**STALL ABORT** (run #8 consecutive): `snapshot_ts=2026-08-16T11:26:01Z` (+115d stale, threshold 6h); `systemd=failed` (intentional shutdown 2026-07-24, undisturbed).
 
 ---
 
-### Last Known State (from bankroll.json, as of 2026-08-16T11:26:01Z)
+## Abort Detail
 
 | Field | Value |
 |---|---|
-| Capital | $88.75 |
-| Total trades (lifetime) | 3,093 |
-| Total PnL (lifetime) | –$75.40 |
-| Consecutive wins | 0 |
-| Service | DOWN (intentional) |
+| Data mirror age | 115 days (last: 2026-08-16T11:26:01Z) |
+| System status | `failed` / `unknown` — intentional shutdown per EVOLVE commit ddbcecdd1 (2026-07-26) |
+| Service last active | 2026-07-24T10:09:19 UTC |
+| Consecutive stall runs | 8 |
+| Last known capital | $88.750373 (CLOB-exact as of 2026-08-16) |
+| Open positions | 0 |
 
-**Note:** Capital $88.75 includes $67.25 owner-manual on-chain deposit documented in final EVOLVE commit. Last bot-originated trade: 2026-07-19 08:02 UTC.
+## Context
 
----
+The 2026-07-26 EVOLVE commit documents the deliberate shutdown: certainty-taker class killed (WR 0.9528 < BE 0.9651 on n=127, pooled n=469); BAND_LIVE=False set 2026-07-06; daily/liveness timers disabled; loop set WEEKLY-ONLY. The system has had 0 fires and $0.00 realized PnL since 2026-07-24. This is not a crash — it is an authorized stop pending user action to restart or terminate.
 
-### Sections 1–4: NOT COMPUTED
+No P&L explain, compounding scoreboard, rebate estimate, or kill-switch proximity can be computed without live data. No pipeline sections run.
 
-No new data exists. All shadow logs (exit099_live.jsonl, band_struct.jsonl, thermo_maker.jsonl) are absent for 2026-12-08 and 2026-12-07. P&L explain, compounding scoreboard, rebate accrual, and kill-switch proximity cannot be computed against an empty record.
+## Action Required
 
-**This is not a model deficiency — there is genuinely no data to attribute.**
+The data mirror has not refreshed since 2026-08-16 (115 days). Either the VPS is offline or the `klaus_data_mirror.timer` systemd unit has never been restarted since the July shutdown. **User must SSH to VPS to assess state.**
 
----
-
-### Section 5: Day Verdict
-
-**Equity did not compound today.** Klaus is in an intentional shutdown state. No fills, no turns, no resolved legs. Binding constraint: service down.
-
-**Consecutive stall runs: 7** (prior: 6, unchanged from 2026-12-01 → 2026-12-07 series).
-
----
-
-### Action Required (user)
-
-The bot has been down 137 days. If trading is intended to resume, the user must:
-1. SSH to VPS and restart the systemd service (or provision a new VPS)
-2. Confirm which trading classes to re-enable (all are currently disabled: STWA=Off, BAND_LIVE=False, BAND_NO_ENABLED=False)
-3. The G8 gate kill was pending formalization at shutdown (n≈105–127, WR 0.9528 < BE 0.9651) — must be resolved before any live trading
-
-If trading is **not** intended to resume, consider disabling this scheduled ledger task to avoid daily no-op runs.
+Previous runs have flagged this every day since at least 2026-12-02 (run #1 in this stall sequence per prior_state). No pipeline will produce output until the service is restored and data-mirror refreshes within the last 6 hours.
