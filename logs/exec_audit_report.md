@@ -1,5 +1,3 @@
-# Klaus Exec Audit — 2026-12-08 (ABORTED)
+# Exec Audit Report — 2026-12-09
 
-**ABORT: Stale data + system down. SNAPSHOT.md timestamp = 2026-08-16T11:26:01Z (>6h stale, ~114 days old). system_status.txt shows `klaus systemd: failed` (not active). No analysis produced — fabricating metrics on stale data is prohibited.**
-
-No analysis produced on stale data.
+**ABORT: SNAPSHOT.md timestamp 2026-08-16T11:26:01Z is 116 days old (>6h threshold); systemd status `failed/unknown` — not active. No live data to audit. Last known system state: service dead since ~2026-07-24, data-mirror timer last ran 2026-08-16. No fills, NO-share, or execution metrics available.**
