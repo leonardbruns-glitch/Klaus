@@ -1,17 +1,17 @@
-STALL 2026-12-09T09:00Z — data-mirror last snapshot 2026-08-16T11:26:01Z (115 days stale, >6h abort threshold); VPS systemd status=failed (day 138); gate ledger cannot be updated — no status transitions possible.
+STALL 2026-12-10T00:00Z — data-mirror last snapshot 2026-08-16T11:26:01Z (116 days stale, >6h abort threshold); VPS systemd status=failed (day 139); gate ledger cannot be updated — no status transitions possible.
 
 ## Abort reason
 
 | Check | Required | Actual | Result |
 |---|---|---|---|
-| SNAPSHOT age | ≤ 6h | 115 days (since 2026-08-16T11:26:01Z) | **FAIL** |
+| SNAPSHOT age | ≤ 6h | 116 days (since 2026-08-16T11:26:01Z) | **FAIL** |
 | system_status | 'klaus systemd: active' | 'failed / unknown' | **FAIL** |
 
 Both abort conditions are met. Gate analysis halted per protocol.
 
-## Prior state (last run 2026-12-08T09:00Z)
+## Prior state (last run 2026-12-09T09:00Z)
 
-Same STALL. No gate transitions since the updown-sniper cut on 2026-07-19; bot stopped 2026-07-24; VPS has been down continuously for 138 days. Shadow logs (band_struct_lite, exit099_live, basket_exit_shadow, thermo_maker, metar_lockout) are absent from data-mirror entirely — no accumulation for any gate since cut.
+Same STALL. No gate transitions since the updown-sniper cut on 2026-07-19; bot stopped 2026-07-24; VPS has been down continuously for 139 days. Shadow logs (band_struct_lite, exit099_live, basket_exit_shadow, thermo_maker, metar_lockout) are absent from data-mirror entirely — no accumulation for any gate since cut.
 
 ## Gate ledger (frozen — no new data)
 
@@ -32,7 +32,7 @@ All counts carried from last confirmed ledger (gate_ledger_latest.md, 2026-07-23
 
 ## State transitions vs prior run
 
-None. STALL continues (day 2 of daily scheduling post-restart; day 138 of VPS down). No gate has moved. No new data.
+None. STALL continues (day 3 of daily scheduling post-restart; day 139 of VPS down). No gate has moved. No new data.
 
 ## PROPOSED ACTIONS (human review)
 
