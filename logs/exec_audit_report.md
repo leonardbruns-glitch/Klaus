@@ -1,3 +1,7 @@
-# Exec Audit Report — 2026-12-10
+# Exec Audit Report — 2026-12-11
 
-**ABORT: SNAPSHOT.md timestamp 2026-08-16T11:26:01Z is 116 days old (>6h threshold); systemd status `failed/unknown` — not active. No live data to audit. Last known system state: service dead since ~2026-07-24, data-mirror timer last ran 2026-08-16. No fills, NO-share, or execution metrics available.**
+**ABORT: snapshot_ts=2026-08-16T11:26:01Z (>6h stale, ~117 days old) AND system_status.txt shows `failed unknown` (not active) — no live data to audit.**
+
+No analysis produced. Stale data fabrication suppressed per ground rules.
+
+Last known state from snapshot: BAND_LIVE=False (wound down 2026-07-06), all STWA paths disabled, service dead since ~2026-07-24. VPS requires manual restart before any execution audit is possible.
