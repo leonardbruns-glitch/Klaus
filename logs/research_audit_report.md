@@ -1,6 +1,6 @@
-# Research Audit Report — 2026-12-09T10:30Z
+# Research Audit Report — 2026-12-11T10:30Z
 
-**STALL (day 138) — ABORT: SNAPSHOT.md 115 days stale (last: 2026-08-16T11:26:01Z); systemd `failed` (not active). No live data to analyze. All four specialist reports confirm same abort. Zero analysis fabricated.**
+**STALL (day 140) — ABORT: SNAPSHOT.md 117 days stale (last: 2026-08-16T11:26:01Z); systemd `failed` (not active). No live data to analyze. All four specialist reports confirm same abort. Zero analysis fabricated.**
 
 ---
 
@@ -8,10 +8,23 @@
 
 | Check | Required | Actual | Result |
 |---|---|---|---|
-| SNAPSHOT.md age | ≤ 6h | 115 days (2026-08-16T11:26:01Z) | **FAIL** |
+| SNAPSHOT.md age | ≤ 6h | 117 days (2026-08-16T11:26:01Z) | **FAIL** |
 | system_status.txt | `'klaus systemd: active'` | `failed / unknown` | **FAIL** |
 
 Both conditions met. Sections 1–7 cannot execute against stale/absent data.
+
+---
+
+## Specialist Report Status (2026-12-11)
+
+| Report | Status | Note |
+|---|---|---|
+| exec_audit_report.md | ABORT | Snapshot stale + systemd failed |
+| calib_monitor_report.md | STALL (day 137 carried) | Same abort |
+| gatekeeper_report.md | STALL x7 | Same abort, day 140 |
+| pnl_ledger_report.md | STALL ABORT (#8) | Same abort |
+
+No divergence between specialists. All four independently confirm abort.
 
 ---
 
@@ -24,17 +37,17 @@ Both conditions met. Sections 1–7 cannot execute against stale/absent data.
 | Disp_ratio | 0.781 | calib_monitor (carried, S3 alert active) |
 | Active trading classes | NONE | STWA=Off, BAND_LIVE=False, BAND_NO=False |
 | Last trade | 2026-07-19 08:02 UTC | trades.jsonl |
-| Lifetime PnL | –$75.40 | pnl_ledger |
-| Lifetime trades | 3,093 | bankroll.json |
+| Lifetime PnL | –$75.40 | pnl_ledger (carried) |
+| Lifetime trades | 3,093 | bankroll.json (carried) |
 | G8 gate | Kill-locked (WR 0.9528 < BE 0.9651, n≈105–127) | gatekeeper (carried) |
 
 **Intentional shutdown:** EVOLVE weekly 2026-07-26 (`ddbcecdd1`) documented owner-directed stop on 2026-07-24, all classes killed, daily+liveness timers disabled, weekly-only loop active. No live path remains in current config.
 
 ---
 
-## Consecutive Stall Runs: 7 (this weekly series, 2026-12-01–2026-12-09)
+## Consecutive Stall Runs: 8 (this weekly series, 2026-12-01–2026-12-11)
 
-All four sibling agents (exec_audit, calib_monitor, gatekeeper, pnl_ledger) report identical STALL/ABORT for 2026-12-09. No divergence between specialists.
+All four sibling agents (exec_audit, calib_monitor, gatekeeper, pnl_ledger) report identical STALL/ABORT for 2026-12-11. No divergence between specialists.
 
 ---
 
