@@ -1,6 +1,4 @@
-# Gate-Keeper Report — 2026-12-11T09:15Z
-
-**STALL x7 — VPS systemd: failed/unknown (day 140). Data mirror frozen 2026-08-16T11:26:01Z (117 days stale). ABORT condition met on both counts. No gate data can accumulate while bot is dead.**
+# STALL x8 — 2026-12-12 09:15 UTC — VPS systemd: failed/unknown (day 141); data mirror 118d stale (2026-08-16T11:26:01Z). ABORT.
 
 ---
 
@@ -8,8 +6,10 @@
 
 | Condition | Value | Threshold | Result |
 |---|---|---|---|
-| SNAPSHOT age | 117 days (2026-08-16) | < 6 hours | **ABORT** |
+| SNAPSHOT age | 118 days (last: 2026-08-16T11:26:01Z) | < 6 hours | **ABORT** |
 | VPS systemd | failed/unknown | active | **ABORT** |
+
+Both abort conditions met. No new gate data can accumulate while the bot is dead and the data mirror is frozen.
 
 ---
 
@@ -24,17 +24,17 @@
 | G5 THERMO upper-tail maker-NO | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
 | G6 M1-beta lockout [0.2,0.5)C | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
 | G7 SUM_POSTED 0.70–0.85 slice | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G8 SNIPER_CROSSING post-cut (**REJECTED**) | 88 | 0 | 0.9528 | −5.52% | KILL-LOCKED | **REJECTED** | Formalized 2026-07-26 |
+| G8 SNIPER_CROSSING post-cut (**REJECTED**) | 88 | 0 | 0.9528 | −$5.52 sim | KILL-LOCKED | **REJECTED** | Formalized 2026-07-26 |
 
-**Shadow data availability:** No gate shadow files (band_struct_lite.jsonl, thermo_maker.jsonl, basket_exit_shadow.jsonl, metar_lockout.jsonl) found in any date folder from 2026-08-11 through 2026-08-15 — only badatmath_watch.jsonl present. The last gate-relevant shadow data predates the bot shutdown on 2026-07-24. Net new data since prior run (2026-12-10): **0 observations across all gates.**
+**Shadow data availability:** No gate shadow files (band_struct_lite.jsonl, thermo_maker.jsonl, basket_exit_shadow.jsonl, metar_lockout.jsonl) found in any date folder. Last gate-relevant shadow data predates bot shutdown 2026-07-24. Net new observations since prior run (2026-12-11): **0 across all gates.**
 
 ---
 
-## State Transitions vs Prior Run (2026-12-10)
+## State Transitions vs Prior Run (2026-12-11)
 
-- No gate transitions. All COLLECTING gates remain at n=0.  
-- G8 REJECTED status unchanged (formalized 2026-07-26).  
-- Stall streak: **day 140** (VPS down since ≈ 2026-07-24).
+- No gate transitions. All COLLECTING gates remain at n=0.
+- G8 REJECTED status unchanged (formalized 2026-07-26).
+- Stall streak: **day 141** (VPS down since ≈ 2026-07-24).
 
 ---
 
@@ -42,9 +42,9 @@
 
 **No gates newly hit READY or REJECTED.** Nothing to flip.
 
-The only action that unblocks any gate accumulation: **restart the VPS and restore the bot service.** No gate work can proceed in the current state.
+The only action that unblocks any gate accumulation: restart the VPS and restore the bot service. No gate work can proceed in the current state.
 
-> G8 (certainty-taker class KILLED) remains the only formalized REJECTED gate. The EVOLVE 2026-07-26 commit honored this: `BAND_LIVE = False` and all live flags off. No reversal warranted.
+> G8 (certainty-taker class KILLED) remains the only formalized REJECTED gate. `BAND_LIVE = False` and all live flags off per EVOLVE 2026-07-26. No reversal warranted.
 
 ---
 
