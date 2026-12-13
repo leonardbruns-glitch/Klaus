@@ -1,12 +1,9 @@
-# Exec Audit Report — 2026-12-12T07:11Z
+# Exec Audit Report — 2026-12-13
 
-**ABORT: data-mirror STALL — snapshot_ts 2026-08-16T11:26:01Z (118 days old, > 6h threshold); systemd status = failed/unknown (not active). No fresh data available; analysis suppressed. VPS restart required before any audit is meaningful.**
+**ABORT: systemd failed / unknown + snapshot 4 months stale**
 
----
+SNAPSHOT.md timestamp: `2026-08-16T11:26:01Z` (≈119 days old; gate = 6h). `system_status.txt` reports `## klaus systemd: failed / unknown` — not active. No live data to audit. Last active timestamp on VPS: `Fri 2026-07-24 10:09:19 UTC`.
 
-*Last known system state (from data-mirror HEAD, commit ddbcecdd1, 2026-08-16):*
-- `BAND_LIVE = False` (wind-down enacted 2026-07-06, equity $108.35 < 50%·30d-HW $222.90)
-- `klaus systemd: failed` — service has been down continuously since at least 2026-07-25 (day 2 of STALL in commit log)
-- No new trade data, no band posts, no fill events since the system stopped
+No analysis performed on stale data per standing abort rule.
 
-*Action required: SSH to VPS, diagnose service failure, restart if charter allows.*
+**Action required:** SSH to VPS and restart `klaus.service` before any execution audit is meaningful.
