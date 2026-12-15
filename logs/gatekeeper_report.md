@@ -1,55 +1,50 @@
-# STALL x9 — 2026-12-14 09:11 UTC — VPS systemd: failed/unknown (day 143); data mirror 120d stale (2026-08-16T11:26:01Z). ABORT.
+# Klaus Gate-Keeper — 2026-12-15T09:11:00Z
+
+**STALL (day 144): data-mirror stale 121d (last snapshot 2026-08-16T11:26:01Z); VPS systemd failed/unknown since 2026-07-24. No new data. No gate status changes possible. No PROPOSED ACTIONS.**
 
 ---
 
-## Abort Status
+## Context
 
-| Condition | Value | Threshold | Result |
-|---|---|---|---|
-| SNAPSHOT age | 120 days (last: 2026-08-16T11:26:01Z) | < 6 hours | **ABORT** |
-| VPS systemd | failed/unknown | active | **ABORT** |
-
-Both abort conditions met. No new gate data can accumulate while the bot is dead and the data mirror is frozen.
+- **Bot status**: Klaus halted 2026-07-24 (owner shutdown, documented in state_log). VPS systemd `failed/unknown` continuously since then.
+- **Last live data**: SNAPSHOT `2026-08-16T11:26:01Z` — 121 days stale (>6h abort threshold). Data-mirror timer stopped updating when bot stopped.
+- **Last active gate commit**: `6f028b2da` (2026-07-26) with G8 REJECTED/KILL-LOCKED.
+- **This run**: ABORT triggered by both conditions (stale snapshot + no systemd:active). Carrying prior state forward with updated timestamp.
 
 ---
 
 ## Gate Ledger
 
-| Gate | n | +48h | WR | ROI | CI95 | Status | ETA |
-|---|---|---|---|---|---|---|---|
-| G1 BAND_YES (d0/d1/d2 × off0/1/2 × price) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G2 BAND_NO + PAIR_FAV legs | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G3 FILLED-vs-FIRED divergence | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G4 BASKET EXIT (all_green cash-out) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G5 THERMO upper-tail maker-NO | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G6 M1-beta lockout [0.2,0.5)C | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G7 SUM_POSTED 0.70–0.85 slice | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
-| G8 SNIPER_CROSSING post-cut (**REJECTED**) | 88 | 0 | 0.9528 | −$5.52 sim | KILL-LOCKED | **REJECTED** | Formalized 2026-07-26 |
-
-**Shadow data availability:** No gate shadow files (band_struct_lite.jsonl, thermo_maker.jsonl, basket_exit_shadow.jsonl, metar_lockout.jsonl) found in any date folder. Last gate-relevant shadow data predates bot shutdown 2026-07-24. Net new observations since prior run (2026-12-12): **0 across all gates.**
+| Gate | Description | n | +24h | WR | ROI | CI95 | Status | ETA |
+|------|-------------|---|------|----|-----|------|--------|-----|
+| G1 | BAND YES (days_out×offset×price slice) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G2 | BAND NO + PAIR_FAV legs | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G3 | FILLED-vs-FIRED divergence (n≥40 filled) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G4 | BASKET EXIT (cash green baskets) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G5 | THERMO upper-tail maker-NO (kill gate n=20) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G6 | M1-beta lockout [0.2,0.5)C thin-margin slice | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G7 | SUM-POSTED 0.70–0.85 slice (V3 extension) | 0 | 0 | — | — | — | COLLECTING | ∞ (bot dead) |
+| G8 | SNIPER CROSSING post-cut (n≥100) | 88 | 0 | 0.9528 | −5.52% | KILL-LOCKED | **REJECTED** | Formalized 2026-07-26 |
 
 ---
 
-## State Transitions vs Prior Run (2026-12-12)
+## State Transitions vs Prior (2026-12-14T09:11:00Z)
 
-None. All gates unchanged — zero new fires, zero new resolutions, system dead. G8 remains REJECTED (unchanged since 2026-07-26 formalization).
-
----
-
-## Stall Context
-
-- **Bot stopped:** 2026-07-24T10:09Z (owner-directed; liveness + daily timers disabled; `systemd: failed` since ~2026-07-26)
-- **Last data-mirror snapshot:** 2026-08-16T11:26:01Z (120 days ago as of this run)
-- **Last gate-shadow data:** No band_struct / thermo_maker / basket_exit / metar_lockout files ever existed on data-mirror. These paths were never populated before shutdown.
-- **Capital:** $88.750373 (last verified; $21.50 loop-earned + $67.25 owner-manual on-chain; zero trades since 2026-07-24)
-- **Stall streak:** 9 consecutive gatekeeper runs returned ABORT with 0 new observations.
+None. All gates unchanged. +24h = 0 for all (no new data).
 
 ---
 
 ## PROPOSED ACTIONS (human review)
 
-**No gates newly hit READY or REJECTED.** No flag or parameter changes proposed.
+None. No gate newly hit READY or REJECTED since prior run.
 
-The only actionable state change is structural, not a gate verdict:
+**Standing action (unresolved):** G8 REJECTED/KILL-LOCKED was formalized 2026-07-26. The recommended flag change (`UPDOWN_SNIPER` cut / crossing leg disabled) was documented at shutdown. VPS restart required before any other gate can accumulate data.
 
-> **STALL RESOLUTION requires owner action:** SSH to VPS → restart `klaus` service → verify data-mirror is pushing fresh snapshots. Until systemd shows `active`, every gate is frozen at n=0 and this validator cannot function. Gate collection cannot begin retroactively — only live fires from the moment the bot is restored will count.
+---
+
+## Notes
+
+- G8 REJECTED at n=88 with WR 0.9528 < BE 0.9649 (pooled 5-asset n=469 WR 0.9636 < 0.9651). Kill-locked. No recovery possible.
+- Gates G1–G7 all at n=0: none of the band/basket/thermo/metar subsystems fired enough data before shutdown.
+- Bankroll at shutdown: $88.750373 (documented equity, CLOB-exact).
+- System has been in continuous STALL since 2026-07-24 (day 144 of stall as of this run).
